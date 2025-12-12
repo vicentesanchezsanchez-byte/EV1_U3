@@ -1,0 +1,58 @@
+<div class="container p-4 mt-4">
+	<button (click)="goBack()" class="btn btn-primary position-fixed top-0 end-0 m-3 shadow">
+		<i class="bi bi-arrow-left me-1"></i> Regresar
+	</button>
+
+
+
+  <h3 class="mb-3 text-center">🔖 Generador de QR</h3>
+  <p class="text-muted text-center">
+    Selecciona el establecimiento y la numeración para generar un código QR.
+  </p>
+
+  <!-- Selección de establecimiento -->
+  <div class="mb-3">
+    <label class="form-label fw-bold">Establecimiento</label>
+    <select class="form-select" [(ngModel)]="qrIdentificador" name="qrIdentificador">
+      <option *ngFor="let id of qrIdentificadores" [value]="id">
+        {{ id }}
+      </option>
+    </select>
+  </div>
+
+  <!-- Selección de número -->
+  <div class="mb-3">
+    <label class="form-label fw-bold">Numeración</label>
+    <select class="form-select w-auto" [(ngModel)]="qrSelection" name="qrSelection">
+      <option *ngFor="let n of qrNumbers" [value]="'A' + n">
+        {{ 'A' + n }}
+      </option>
+    </select>
+  </div>
+
+  <!-- Botones -->
+  <div class="d-flex gap-2 mt-3">
+    <button class="btn btn-success" (click)="generarQR()">
+      Generar QR
+    </button>
+
+    <button *ngIf="qrImageUrl"
+            class="btn btn-outline-secondary"
+            (click)="copiarUrl()">
+      Copiar URL
+    </button>
+  </div>
+
+
+  
+
+  <!-- Vista del QR generado -->
+  <div class="mt-4 text-center" *ngIf="qrImageUrl">
+    <img [src]="qrImageUrl" alt="QR Code" class="border p-2 rounded" />
+    <p class="small mt-2 text-break">
+      URL generada: <a [href]="targetUrl" target="_blank">{{ targetUrl }}</a>
+    </p>
+  </div>
+
+</div>
+
